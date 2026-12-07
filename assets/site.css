@@ -42,6 +42,8 @@ h2 { font-size: 1.45rem; margin: 0 0 16px; }
 .price .amount small { font-size: .85rem; color: var(--muted); font-weight: 400; }
 .price ul { margin: 6px 0 0; padding-right: 18px; color: var(--muted); }
 .price.featured { border: 2px solid var(--brand); }
+.price .yearly { margin: 0 0 6px; color: var(--text); font-size: .93rem; }
+.price .yearly b { color: var(--brand); }
 
 .contact { text-align: center; padding-bottom: 30px; }
 .contact .btn.outline { color: var(--brand); border-color: var(--brand); }
