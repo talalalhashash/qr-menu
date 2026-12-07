@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مولّد رمز QR للمنيو | بطاقة جاهزة للطباعة</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<main class="wrap">
+
+  <section class="qr-tool no-print">
+    <h2>🔳 مولّد رمز QR للمنيو</h2>
+    <label>رابط المنيو
+      <input name="url" id="url" type="url" placeholder="https://talalalhashash.github.io/qr-menu/demo/">
+    </label>
+    <label>اسم المطعم على البطاقة
+      <input name="title" id="title" type="text" placeholder="مقهى الريحان">
+    </label>
+    <label>اللون
+      <input id="color" type="color" value="#7c4a1e" style="height:40px;padding:2px">
+    </label>
+    <div class="row">
+      <button class="btn" id="btnPrint" type="button">🖨️ طباعة البطاقة</button>
+      <a class="btn light" id="btnOpen" href="#" target="_blank" rel="noopener" style="border-color:var(--brand)">⬇️ فتح صورة الرمز (لحفظها)</a>
+    </div>
+    <p class="hint">يُولَّد الرمز عبر خدمة goqr.me المجانية (api.qrserver.com). جرّب مسح الرمز بجوالك قبل الطباعة.</p>
+  </section>
+
+  <div class="qr-card" id="card">
+    <h3 id="cardTitle">مقهى الريحان</h3>
+    <img id="qrImg" alt="رمز QR للمنيو" width="240" height="240">
+    <p>📱 امسح الرمز لعرض المنيو</p>
+    <small>بدون تطبيق — يفتح مباشرة في الجوال</small>
+  </div>
+
+  <p class="foot no-print"><a href="./">← العودة للصفحة الرئيسية</a></p>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const defaultUrl = new URL('demo/', location.href).href;
+
+  function render() {
+    const url = $('url').value.trim() || defaultUrl;
+    const color = $('color').value;
+    const api = 'https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=8&ecc=M'
+      + '&color=' + color.slice(1) + '&data=' + encodeURIComponent(url);
+    $('qrImg').src = api;
+    $('btnOpen').href = api;
+    $('cardTitle').textContent = $('title').value.trim() || 'مقهى الريحان';
+    document.documentElement.style.setProperty('--brand', color);
+  }
+
+  // يمكن تمرير القيم في الرابط: qr.html?url=...&title=...
+  const params = new URLSearchParams(location.search);
+  $('url').value = params.get('url') || defaultUrl;
+  $('title').value = params.get('title') || '';
+  ['url', 'title', 'color'].forEach((id) => $(id).addEventListener('input', render));
+  $('btnPrint').addEventListener('click', () => window.print());
+  render();
+</script>
+</body>
+</html>
