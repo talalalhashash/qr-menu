@@ -44,6 +44,7 @@ h2 { font-size: 1.45rem; margin: 0 0 16px; }
 .price.featured { border: 2px solid var(--brand); }
 
 .contact { text-align: center; padding-bottom: 30px; }
+.contact .btn.outline { color: var(--brand); border-color: var(--brand); }
 .foot { text-align: center; color: var(--muted); font-size: .9rem; padding: 24px 16px 40px; }
 
 /* ===== صفحة QR ===== */
