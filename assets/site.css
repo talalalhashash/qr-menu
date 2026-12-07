@@ -1,0 +1,74 @@
+/* ===== صفحة التسويق + صفحة رمز QR ===== */
+:root { --brand: #7c4a1e; --bg: #faf7f2; --text: #1f2937; --muted: #6b7280; --border: #ece7df; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--text); line-height: 1.7;
+  font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", system-ui, sans-serif;
+}
+a { color: var(--brand); }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+
+.hero { background: var(--brand); color: #fff; padding: 56px 0 48px; text-align: center; }
+.hero h1 { margin: 0 0 10px; font-size: 2rem; }
+.hero p { margin: 0 auto; max-width: 620px; opacity: .92; font-size: 1.08rem; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 24px; }
+
+.btn {
+  display: inline-block; text-decoration: none; font: inherit; cursor: pointer;
+  padding: 10px 20px; border-radius: 10px; background: var(--brand); color: #fff; border: 2px solid var(--brand);
+}
+.btn.light { background: #fff; color: var(--brand); border-color: #fff; }
+.btn.outline { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
+
+section { padding: 36px 0 8px; }
+h2 { font-size: 1.45rem; margin: 0 0 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+.card p { margin: 4px 0 0; color: var(--muted); font-size: .93rem; }
+
+.steps { padding-right: 20px; margin: 0; }
+.steps li { margin-bottom: 8px; }
+
+.cur-switch { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.cur-switch button {
+  font: inherit; font-size: .9rem; cursor: pointer; padding: 6px 14px; border-radius: 999px;
+  background: #fff; color: var(--text); border: 1px solid var(--border);
+}
+.cur-switch button[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+[data-price] { white-space: nowrap; }
+.price h3 { margin: 0; }
+.price .amount { font-size: 1.8rem; font-weight: 700; color: var(--brand); margin: 6px 0; }
+.price .amount small { font-size: .85rem; color: var(--muted); font-weight: 400; }
+.price ul { margin: 6px 0 0; padding-right: 18px; color: var(--muted); }
+.price.featured { border: 2px solid var(--brand); }
+
+.contact { text-align: center; padding-bottom: 30px; }
+.foot { text-align: center; color: var(--muted); font-size: .9rem; padding: 24px 16px 40px; }
+
+/* ===== صفحة QR ===== */
+.qr-tool { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin: 24px 0; }
+.qr-tool label { display: block; font-size: .9rem; color: var(--muted); margin-bottom: 10px; }
+.qr-tool input {
+  display: block; width: 100%; margin-top: 4px; padding: 9px 12px; font: inherit;
+  border: 1px solid var(--border); border-radius: 8px; direction: ltr; text-align: left;
+}
+.qr-tool input[name="title"] { direction: rtl; text-align: right; }
+.qr-tool .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.hint { font-size: .85rem; color: var(--muted); }
+
+.qr-card {
+  width: 340px; max-width: 100%; margin: 20px auto; background: #fff; text-align: center;
+  border: 3px solid var(--brand); border-radius: 22px; padding: 22px 18px;
+}
+.qr-card h3 { margin: 0; font-size: 1.4rem; color: var(--brand); }
+.qr-card img { width: 240px; height: 240px; display: block; margin: 14px auto; }
+.qr-card p { margin: 0; font-weight: 700; }
+.qr-card small { color: var(--muted); }
+
+@page { size: A6; margin: 8mm; }
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .qr-card { margin: 0 auto; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
