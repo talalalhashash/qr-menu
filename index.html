@@ -75,6 +75,7 @@
       <div class="card price featured">
         <h3>التحديث الشهري</h3>
         <p class="amount"><span data-price="monthly"></span> <small>شهرياً — اختياري</small></p>
+        <p class="yearly">أو <b data-price="yearly"></b> سنوياً — وفّر شهرين</p>
         <ul>
           <li>تغيير الأسعار والأصناف</li>
           <li>عروض موسمية (رمضان، الأعياد)</li>
@@ -87,6 +88,7 @@
           <li>زر الطلب عبر واتساب +<span data-price="whatsapp"></span></li>
           <li>صور للأصناف +<span data-price="photos"></span></li>
           <li>منيو ثنائي اللغة +<span data-price="bilingual"></span></li>
+          <li>تعديل واحد بدون اشتراك <span data-price="edit"></span></li>
         </ul>
       </div>
     </div>
@@ -119,12 +121,12 @@
 
   // ===== الأسعار بعملات الخليج: عدّل الأرقام هنا =====
   const PRICES = {
-    KWD: { sym: 'د.ك', setup: 35,  monthly: 15,  whatsapp: 3, photos: 6,  bilingual: 6 },
-    SAR: { sym: 'ر.س', setup: 425, monthly: 185, whatsapp: 40, photos: 80, bilingual: 80 },
-    AED: { sym: 'د.إ', setup: 420, monthly: 180, whatsapp: 40, photos: 80, bilingual: 80 },
-    QAR: { sym: 'ر.ق', setup: 415, monthly: 180, whatsapp: 40, photos: 80, bilingual: 80 },
-    OMR: { sym: 'ر.ع', setup: 44,  monthly: 19,  whatsapp: 4,  photos: 8,  bilingual: 8 },
-    BHD: { sym: 'د.ب', setup: 43,  monthly: 18,  whatsapp: 4,  photos: 8,  bilingual: 8 },
+    KWD: { sym: 'د.ك', setup: 35,  monthly: 6,  yearly: 60,  edit: 3,  whatsapp: 3,  photos: 6,  bilingual: 6 },
+    SAR: { sym: 'ر.س', setup: 425, monthly: 75, yearly: 750, edit: 40, whatsapp: 40, photos: 80, bilingual: 80 },
+    AED: { sym: 'د.إ', setup: 420, monthly: 75, yearly: 750, edit: 40, whatsapp: 40, photos: 80, bilingual: 80 },
+    QAR: { sym: 'ر.ق', setup: 415, monthly: 75, yearly: 750, edit: 40, whatsapp: 40, photos: 80, bilingual: 80 },
+    OMR: { sym: 'ر.ع', setup: 44,  monthly: 8,  yearly: 80,  edit: 4,  whatsapp: 4,  photos: 8,  bilingual: 8 },
+    BHD: { sym: 'د.ب', setup: 43,  monthly: 8,  yearly: 80,  edit: 4,  whatsapp: 4,  photos: 8,  bilingual: 8 },
   };
   // اختيار العملة تلقائياً حسب المنطقة الزمنية لجهاز الزائر
   const BY_ZONE = { 'Asia/Kuwait': 'KWD', 'Asia/Riyadh': 'SAR', 'Asia/Dubai': 'AED', 'Asia/Qatar': 'QAR', 'Asia/Muscat': 'OMR', 'Asia/Bahrain': 'BHD' };
