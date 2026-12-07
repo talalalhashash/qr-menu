@@ -23,7 +23,7 @@
     <p>يمسح الزبون الرمز على الطاولة فيظهر المنيو فوراً على جواله — بدون تطبيق، بالعربية، وبهوية مطعمك.</p>
     <div class="cta">
       <a class="btn light" href="demo/" target="_blank" rel="noopener">👀 شاهد منيو تجريبي</a>
-      <a class="btn outline js-contact" href="#">📩 اطلب منيو لمطعمك</a>
+      <a class="btn outline js-contact" href="#" target="_blank" rel="noopener">💬 اطلب منيو لمطعمك</a>
     </div>
   </div>
 </header>
@@ -95,7 +95,10 @@
   <section class="contact">
     <h2>جاهز تبدأ؟</h2>
     <p>أرسل اسم مطعمك وصورة المنيو الحالي، وأرد عليك خلال 24 ساعة.</p>
-    <a class="btn js-contact" href="#">📩 تواصل معي</a>
+    <div class="cta">
+      <a class="btn js-contact" href="#" target="_blank" rel="noopener">💬 تواصل عبر واتساب</a>
+      <a class="btn outline js-email" href="#">📩 أو بالبريد</a>
+    </div>
   </section>
 
 </main>
@@ -106,9 +109,12 @@
 
 <script>
   // ===== الإعدادات: عدّل روابطك هنا =====
-  const CONTACT_URL = 'mailto:talalalhashash@gmail.com?subject=' + encodeURIComponent('طلب منيو رقمي لمطعمي');
+  const WHATSAPP = '96563336292'; // رقم دولي بدون +
+  const CONTACT_URL = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('مرحباً، أرغب بمنيو رقمي لمطعمي');
+  const EMAIL_URL = 'mailto:talalalhashash@gmail.com?subject=' + encodeURIComponent('طلب منيو رقمي لمطعمي');
   const REPO_URL = 'https://github.com/talalalhashash/qr-menu';
   document.querySelectorAll('.js-contact').forEach((a) => { a.href = CONTACT_URL; });
+  document.querySelectorAll('.js-email').forEach((a) => { a.href = EMAIL_URL; });
   document.querySelectorAll('.js-repo').forEach((a) => { a.href = REPO_URL; });
 
   // ===== الأسعار بعملات الخليج: عدّل الأرقام هنا =====
